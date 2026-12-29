@@ -5,6 +5,9 @@ providers, and future platform administrators. Server Components perform
 authenticated reads, Server Actions perform mutations, and the Spring Boot JWT
 stays in an HttpOnly cookie rather than browser storage.
 
+The Spring Boot API is in the [HemoGrid backend repository](https://github.com/dennisikechukwu/hemo-grid-backend).
+HemoGrid won the **Terumo BCT Africa Hackathon 2026** with Team Relay.
+
 ## Run locally
 
 Start PostgreSQL and Spring Boot first, then create `.env.local` from
