@@ -1,52 +1,51 @@
-# HemoGrid Frontend
+# HemoGrid · Frontend
 
-HemoGrid is a Next.js 16 coordination console for hospitals, blood-bank
-providers, and future platform administrators. Server Components perform
-authenticated reads, Server Actions perform mutations, and the Spring Boot JWT
-stays in an HttpOnly cookie rather than browser storage.
+**The coordination console for HemoGrid: hospitals request blood, blood banks fulfil it, and everyone sees where each request stands.**
 
-The Spring Boot API is in the [HemoGrid backend repository](https://github.com/dennisikechukwu/hemo-grid-backend).
-HemoGrid won the **Terumo BCT Africa Hackathon 2026** with Team Relay.
+🏆 Winner, **Terumo BCT Africa Hackathon 2026** (Team Relay)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Playwright](https://img.shields.io/badge/tested%20with-Vitest%20%2B%20Playwright-2EAD33?logo=playwright&logoColor=white)
+
+Backend: [hemo-grid-backend](https://github.com/dennisikechukwu/hemo-grid-backend)
+
+## What you can do
+
+- **Hospital:** create a blood request, compare ranked provider matches, assign one and track the request to delivery.
+- **Blood bank:** see assigned requests, accept or decline, move them through preparation and transit, and manage inventory.
+- **Admin (prototype):** platform-wide views of facilities, requests and inventory.
+
+## Under the hood
+
+- **Server-first:** Server Components do authenticated reads and Server Actions do mutations.
+- **Safer sessions:** the Spring Boot JWT lives in an HttpOnly cookie, never in browser storage.
+- **Typed boundary:** Zod validation and mappers between API payloads and UI models.
+- **Quality gates:** ESLint, strict TypeScript, Vitest unit tests and Playwright end-to-end tests with axe accessibility checks.
 
 ## Run locally
 
-Start PostgreSQL and Spring Boot first, then create `.env.local` from
-`environment.example` and run:
+Start the [backend](https://github.com/dennisikechukwu/hemo-grid-backend) first, then:
 
 ```bash
+cp environment.example .env.local
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. Demo credentials are prefilled by workspace on the
-login screen and are verified by the backend.
-
-## Quality gates
+Open http://localhost:3000. Demo credentials are prefilled on the login screen.
 
 ```bash
-npm run lint
-npx tsc --noEmit --incremental false
-npm test
-npm run build
+npm run lint && npm test && npm run build    # checks
+npm run test:e2e                             # browser tests (both apps running)
 ```
 
-With both applications running, install Chromium once and run browser tests:
+## Docs
 
-```bash
-npx playwright install chromium
-npm run test:e2e
-```
+[Architecture](docs/FRONTEND_ARCHITECTURE.md) · [Auth flow](docs/AUTHENTICATION_FLOW.md) · [Hospital flow](docs/HOSPITAL_REQUEST_FLOW.md) · [Provider and inventory flow](docs/PROVIDER_AND_INVENTORY_FLOW.md) · [Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT_PREPARATION.md)
 
-## Review map
+## Author
 
-- `phase.txt` is the phase-by-phase delivery record and remaining roadmap.
-- `docs/FRONTEND_ARCHITECTURE.md` explains responsibility boundaries.
-- `docs/AUTHENTICATION_FLOW.md` explains cookie and session restoration.
-- `docs/HOSPITAL_REQUEST_FLOW.md` follows the hospital workflow.
-- `docs/PROVIDER_AND_INVENTORY_FLOW.md` follows provider fulfilment and stock.
-- `docs/TESTING.md` describes automated coverage and isolated test data.
-- `docs/CODE_REVIEW_GUIDE.md` gives a recommended meticulous review order.
-- `docs/DEPLOYMENT_PREPARATION.md` records the Phase 10 Vercel/Render/Neon contract.
-
-Administrative pages and the regional network map remain clearly disclosed
-prototypes until matching platform-wide backend endpoints are implemented.
+Built by [Dennis Ikechukwu](https://github.com/dennisikechukwu) · [dennislab.me](https://www.dennislab.me)
